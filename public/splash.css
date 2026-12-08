@@ -1,0 +1,94 @@
+/* Called It, inline in the feed: one screen, taps only, nothing to scroll. */
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --bg: #fffbf0; --ink: #141226; --muted: #4b476b; --blue: #2454ff; --yellow: #ffbe0b;
+  --ok: #077548; --ok-bg: #daf5e8; --miss: #4b476b; --miss-bg: #eceaf5;
+}
+
+html, body { margin: 0; height: 100%; }
+body {
+  background: radial-gradient(rgba(20, 18, 38, 0.075) 1px, transparent 1px), var(--bg);
+  background-size: 16px 16px;
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.sp {
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(4px, 1.5vh, 10px);
+  padding: clamp(10px, 3vh, 18px) clamp(14px, 4vw, 28px) clamp(12px, 3.5vh, 22px);
+}
+
+.sp-kick {
+  display: flex; justify-content: space-between; gap: 8px;
+  font: 700 11.5px/1.2 "Space Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+}
+
+.sp-body {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: clamp(2px, 1vh, 8px);
+  text-align: center;
+}
+
+.sp-logo { min-height: 0; height: 100%; width: auto; max-width: min(70%, 300px); object-fit: contain; }
+
+.sp-text { display: grid; justify-items: center; width: 100%; max-width: 420px; }
+
+.sp-catch {
+  margin: 0;
+  font: 800 clamp(20px, 5.6vw, 28px)/1.1 "Rubik", -apple-system, sans-serif; letter-spacing: -0.02em; text-wrap: balance;
+}
+.sp-sub { margin: clamp(4px, 1.2vh, 8px) 0 0; font-size: clamp(13.5px, 3.8vw, 15px); line-height: 1.4; color: var(--muted); }
+
+.sp-pips { display: flex; gap: 6px; margin-top: clamp(6px, 1.6vh, 10px); }
+.sp-pips[hidden] { display: none; }
+.sp-pip {
+  min-width: 34px; height: 28px; padding: 0 6px; display: grid; place-items: center;
+  border: 2px solid var(--ink); border-radius: 8px; background: #fff;
+  font: 700 12px/1 "Space Mono", ui-monospace, monospace; color: var(--muted);
+}
+.sp-pip.ok, .sp-pip.no { background: var(--yellow); font: 800 15px/1 "Rubik", -apple-system, sans-serif; }
+.sp-pip.ok { color: var(--ok); }
+.sp-pip.no { color: #c81e30; }
+
+.sp-cta {
+  margin-top: clamp(8px, 2.4vh, 14px);
+  width: 100%; max-width: 360px; min-height: 50px; padding: 11px 18px;
+  border: 2px solid var(--ink); border-radius: 12px; background: var(--blue); color: #fff;
+  font: 700 16px/1.2 "Rubik", -apple-system, sans-serif;
+  box-shadow: 3px 3px 0 var(--ink); cursor: pointer;
+  transition: transform 140ms cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 120ms ease;
+}
+.sp-cta:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.sp-cta:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.sp-cta.done { background: var(--yellow); color: var(--ink); }
+
+.sp-status {
+  margin: clamp(6px, 1.6vh, 10px) 0 0; min-height: 1.4em;
+  font: 700 11.5px/1.4 "Space Mono", ui-monospace, monospace; letter-spacing: .04em; text-transform: uppercase; color: var(--muted);
+}
+
+/* wide post (desktop feed): logo beside the text */
+@media (min-width: 600px) {
+  .sp-body { grid-template-rows: none; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(16px, 4vw, 36px); }
+  .sp-logo { height: auto; max-height: 100%; width: auto; max-width: min(100%, 300px); justify-self: end; }
+  .sp-text { justify-items: start; text-align: left; justify-self: start; }
+  .sp-catch { font-size: clamp(26px, 3.6vw, 34px); }
+}
+
+/* short post (regular height): drop the sub line before anything gets clipped */
+@media (max-height: 360px) {
+  .sp-sub { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-cta { transition: none; }
+}

@@ -1,0 +1,240 @@
+/* Called It on Reddit: additions to game.css (v3/base.css + v3/riso.css) for the post's web view. */
+
+html, body { height: 100%; }
+.v3-root { min-height: 100dvh; padding-bottom: 0; }
+.v3-shell { padding: 12px 16px 24px; }
+
+/* top bar: name + day number on the left, streak and rules on the right */
+.dv-topbar { min-height: 44px; margin-bottom: 12px; flex-wrap: nowrap; }
+.dv-home {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 16px;
+  border: 2px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--bg);
+  box-shadow: 3px 3px 0 var(--seg-bg);
+  font: 800 15px/1 var(--font-display); letter-spacing: .04em; text-transform: uppercase;
+}
+.dv-home:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--seg-bg); }
+.dv-home-day { font: 700 12px/1 var(--font-mono); letter-spacing: .04em; color: var(--seg-bg); }
+.v3-nav-right { display: flex; align-items: center; gap: 10px; }
+.dv-streak {
+  display: inline-flex; align-items: center; min-height: 32px; padding: 0 10px;
+  border: 2px solid var(--ink); border-radius: 999px; background: var(--sticker-bg);
+  font: 700 13px/1 var(--font-mono); color: var(--ink);
+}
+.dv-streak[hidden] { display: none; }
+.dv-offscreen { position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.dv-muted { color: var(--muted); }
+.dv-hide { opacity: 0; }
+
+/* the game's own marks for the three crowds */
+.v3-logo.dv-ic { border: 2px solid var(--ink); color: #fff; }
+.v3-logo.dv-ic svg { color: inherit; }
+.v3-logo.dv-ic.reddit { background: var(--crowd-reddit); }
+.v3-logo.dv-ic.market { background: var(--crowd-market); }
+.v3-logo.dv-ic.papers { background: var(--sticker-bg); color: var(--ink); }
+.ci-chip .v3-logo.dv-ic { border-width: 1.5px; }
+
+/* cover */
+.ch-cover .ch-logo.ci { width: min(190px, 46%); }
+.ci-cover .ch-sub { max-width: 46ch; margin-left: auto; margin-right: auto; }
+.dv-cover-note { margin: 14px auto 0; max-width: 44ch; font: 700 12px/1.5 var(--font-mono); letter-spacing: .03em; color: var(--muted); text-transform: uppercase; }
+
+/* question */
+.dv-framing {
+  display: inline-block; margin: 0 0 6px; padding: 3px 9px; border: 2px solid var(--ink); border-radius: 999px;
+  background: var(--sticker-bg); font: 700 11.5px/1.3 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink);
+}
+.v3-called-grid[data-pre="true"] .v3-ci-setup { margin-top: 10px; }
+.v3-called-grid[data-pre="true"] .v3-prompt { margin-top: 2px; }
+.dv-asof { margin: 0 0 8px; font: 700 11.5px/1.3 var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.v3-check.dv-check-sm { width: 20px; height: 20px; }
+
+/* reveal: left = verdict, what happened next and Next; right = the three crowds */
+.dv-reveal { grid-template-areas: "a b" "c b"; grid-template-rows: auto 1fr; }
+.dv-reveal .dv-a { grid-area: a; position: static; }
+.dv-reveal .dv-b { grid-area: b; min-width: 0; }
+.v3-card { min-width: 0; }
+.v3-card-id { flex: 1 1 auto; }
+.v3-nm { min-width: 0; }
+.dv-reveal .dv-c { grid-area: c; min-width: 0; }
+.dv-reveal .dv-a .v3-verdict { margin-bottom: 0; }
+.dv-c .v3-how { margin-top: 0; }
+.v3-nm > span:first-child { overflow: hidden; text-overflow: ellipsis; }
+.dv-q-sm { margin: 8px 0 10px; font: 700 15px/1.3 var(--font-display); color: var(--ink); }
+.v3-verdict-title { margin: 0; }
+.v3-verdict-sub { margin-top: 6px; }
+.dv-skip { min-height: 32px; padding: 4px 10px; font-size: 11.5px; }
+.v3-funfact { transition: opacity 240ms ease; }
+.dv-srcs { font-size: 12px; }
+.dv-next-desk { margin: 0 0 12px; }
+.dv-next-desk .v3-cta { width: 100%; }
+
+.v3-compare-stack { gap: 10px; }
+.v3-card { padding: 12px 14px; }
+.v3-card-head { margin-bottom: 8px; flex-wrap: nowrap; align-items: flex-start; }
+.v3-card .v3-logo { width: 34px; height: 34px; }
+.v3-card .v3-logo svg { width: 19px; height: 19px; }
+.v3-card-badges { justify-content: flex-end; }
+.v3-card-id > div { min-width: 0; }
+.v3-card .v3-opt-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v3-card-badges { flex-shrink: 0; }
+.v3-bars { gap: 6px; }
+.v3-bars.dv-rest { margin-top: 8px; }
+.v3-card .v3-drawer.dv-src { margin-top: 8px; }
+.v3-card .v3-drawer.dv-src summary { font-size: 12.5px; }
+.v3-src-line.dv-credit { margin-top: 8px; }
+.v3-ev-paper-hl:not(a) { font-weight: 600; }
+.v3-card .v3-drawer.dv-src-market summary { font: 500 12px/1.4 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--muted); }
+
+/* how the players in this community voted */
+.dv-votes { margin: 0 0 12px; padding: 10px 12px; border: 2px dashed var(--ink); border-radius: 12px; background: var(--surface-alt); }
+.dv-votes:empty { display: none; }
+.dv-votes .v3-kicker { margin-bottom: 6px; }
+.dv-vote-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.dv-vote { display: grid; gap: 3px; }
+.dv-vote-val { font: 700 15px/1 var(--font-mono); color: var(--ink); }
+.dv-vote-nm { font-size: 12px; font-weight: 700; color: var(--ink-2); line-height: 1.2; }
+.dv-vote-track { position: relative; height: 6px; border-radius: 3px; background: var(--track-bg); overflow: hidden; }
+.dv-vote-fill { position: absolute; inset: 0; border-radius: 3px; background: var(--ink); transform-origin: left center; transform: scaleX(0); transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1); }
+.dv-votes .dv-note { margin: 4px 0 0; font-size: 12.5px; }
+
+/* day results */
+.dv-next { margin: 0 0 14px; padding: 9px 12px; border: 2px dashed var(--ink); border-radius: 12px; background: var(--tier-gold-bg); font: 600 13.5px/1.4 var(--font-body); color: var(--ink); }
+.dv-day-btns { margin-top: 16px; }
+.dv-note { margin: 10px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.dv-note.is-error { color: var(--tier-rare); }
+.dv-note a { color: var(--accent-ink); font-weight: 700; }
+.dv-note .ch-linkbtn { font-size: inherit; }
+.ch-row-srcs { align-items: center; }
+.ch-row-srcs .ch-linkbtn { font-size: 13px; font-weight: 700; }
+
+.dv-comment { margin-top: 12px; }
+.dv-comment:empty { display: none; }
+.dv-comment > .v3-cta { width: 100%; }
+.dv-comment-form { display: grid; gap: 8px; padding: 12px; border: 2px solid var(--ink); border-radius: 14px; background: var(--surface-alt); }
+.dv-comment-form textarea {
+  width: 100%; min-height: 64px; resize: vertical; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 10px;
+  background: var(--input-bg); font: 500 16px/1.4 var(--font-body); color: var(--ink);
+}
+.dv-comment-form textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.dv-comment-form .v3-share-pre { margin: 0; white-space: pre-wrap; }
+.dv-comment-form .dv-note { margin: 0; }
+
+.dv-community { margin-top: 16px; }
+.dv-community:empty { display: none; }
+.dv-avg { margin: 6px 0 8px; font-size: 14.5px; }
+
+/* archive: days that haven't opened are teasers, not buttons */
+.ch-arch-day.locked { cursor: default; background: var(--surface-alt); border-style: dashed; box-shadow: none; }
+.ch-arch-day.locked:hover, .ch-arch-day.locked:active { transform: none; box-shadow: none; }
+.ch-arch-day.locked .ch-arch-date, .ch-arch-day.locked .ch-arch-cats { opacity: .7; }
+.ch-archive .dv-note { margin: 14px 0; }
+
+/* rules: the dialog fits the post's frame */
+dialog.v3-rules-dlg { max-height: calc(100dvh - 16px); overflow-y: auto; }
+.dv-how.hw { grid-template-columns: 1fr; gap: 14px; }
+.dv-how.hw.called .hw-text { order: 0; }
+.dv-crowd-list { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
+.dv-crowd-list li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: center; font-size: 14px; line-height: 1.4; color: var(--ink-2); }
+.dv-crowd-list .v3-logo { width: 34px; height: 34px; }
+.dv-crowd-list .v3-logo svg { width: 19px; height: 19px; }
+.dv-ex-row { grid-template-columns: 96px 1fr auto; }
+.dv-ex-row .who .v3-logo { width: 26px; height: 26px; border-radius: 7px; }
+.dv-ex-row .who .v3-logo svg { width: 15px; height: 15px; }
+.dv-ex-pick { font: 700 12.5px/1.3 var(--font-mono); color: var(--ink-2); }
+.dv-ex-res { font: 700 11px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .05em; }
+.dv-ex-row.is-right { border-color: var(--tier-ok); background: var(--tier-ok-bg); }
+.dv-ex-row.is-right .dv-ex-res { color: var(--tier-ok); }
+.dv-ex-row.is-wrong { border-style: dashed; border-color: var(--tier-rare); }
+.dv-ex-row.is-wrong .dv-ex-res { color: var(--tier-rare); }
+
+/* phones */
+@media (max-width: 639px) {
+  .v3-shell { padding: 8px 10px 20px; }
+  .dv-topbar { margin-bottom: 8px; }
+  .v3-panel { padding: 14px; }
+  .ch-cover .ch-logo.ci { width: min(170px, 44%); margin-top: 4px; }
+  .ch-cover .ch-sub { margin-bottom: 14px; }
+  .dv-comment-form .v3-btn-row .v3-cta { min-width: 0; }
+  .dv-next-desk { display: none; }
+  .dv-reveal { grid-template-areas: "a" "b" "c" "n"; grid-template-rows: none; }
+  .dv-reveal .dv-next-mob { grid-area: n; margin-top: 0; }
+  .v3-verdict .ci-chips { display: none; } /* the cards right below carry the same ticks */
+  /* Lock in and Next stay within reach while the page scrolls */
+  .v3-mob-sticky-bar {
+    position: sticky; bottom: 0; z-index: 5; margin: 10px -10px 0; padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    background: var(--bg); border-top: 2px solid var(--ink);
+  }
+  .v3-called-grid[data-pre="true"] .v3-panel { padding: 12px 14px; }
+  .dv-asof { margin-bottom: 6px; }
+  .v3-card-head { flex-wrap: wrap; }
+  .v3-bar-row { grid-template-columns: minmax(96px, 44%) 1fr 44px; }
+  .dv-ex-row { grid-template-columns: 84px 1fr auto; }
+}
+/* short frames (small expanded modal): keep the cover on one screen */
+@media (max-height: 640px) {
+  .ch-cover .ch-logo.ci { width: min(120px, 30%); }
+  .ch-cover .ch-catch { font-size: 24px; }
+}
+
+/* Reddit's desktop modal is about 724 x 596: two panes, built to fit its height. */
+@media (min-width: 640px) and (max-width: 859px) {
+  .v3-shell { padding: 10px 14px 14px; }
+  .dv-topbar { margin-bottom: 10px; }
+  .v3-called-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+  .v3-called-grid[data-pre="false"] { grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); gap: 8px 10px; }
+  .v3-card-badges { flex-wrap: nowrap; gap: 4px; }
+  .v3-called-grid .v3-panel { padding: 12px 14px; }
+  .v3-ci-brief { position: static; }
+  .v3-desk-lock { display: block; }
+  .v3-called-grid .v3-mob-only { display: none; }
+  .v3-called-grid[data-pre="true"] .v3-ci-setup { margin: 8px 0 10px; font-size: 13.5px; line-height: 1.42; }
+  .v3-called-grid[data-pre="true"] .v3-prompt { font-size: 20px; margin: 2px 0 6px; }
+  .v3-called-grid[data-pre="true"] .v3-ask-hint { margin-bottom: 12px; font-size: 13px; }
+  .v3-opt { min-height: 62px; }
+
+  .dv-q-sm { margin: 5px 0 7px; font-size: 13.5px; }
+  .v3-called-grid[data-pre="false"] .v3-verdict { padding: 10px 12px; margin-bottom: 8px; }
+  .v3-called-grid[data-pre="false"] .v3-verdict-title { font-size: 19px; }
+  .v3-called-grid[data-pre="false"] .v3-verdict-pts { font-size: 15px; }
+  .v3-called-grid[data-pre="false"] .v3-verdict-sub { font-size: 13px; line-height: 1.4; }
+  .v3-verdict .ci-checks { margin-top: 8px; padding-top: 8px; }
+  .v3-verdict .ci-chips { display: none; } /* the cards on the right carry the same ticks */
+  .v3-verdict .ci-checks-head, .v3-verdict .ci-checks.ok { display: none; } /* the verdict's title already says it */
+  .v3-verdict .ci-why { font-size: 12.5px; }
+  .dv-next-desk .v3-cta { min-height: 44px; }
+  .v3-funfact { padding: 9px 11px; margin-bottom: 8px; font-size: 12.5px; line-height: 1.4; }
+  .dv-next-desk { margin-bottom: 8px; }
+  .dv-votes { padding: 8px 10px; margin-bottom: 8px; }
+
+  .v3-compare-stack { gap: 8px; }
+  .v3-card { padding: 9px 11px; }
+  .v3-card-head { margin-bottom: 6px; }
+  .v3-card .v3-logo { width: 30px; height: 30px; }
+  .v3-card .v3-opt-title { font-size: 14px; }
+  .v3-card .v3-opt-sub { font-size: 12px; }
+  .v3-card .v3-badge { font-size: 10.5px; padding: 2px 6px; }
+  .v3-bars { gap: 4px; }
+  .v3-bar-row { grid-template-columns: minmax(84px, 46%) 1fr 40px; gap: 7px; font-size: 12.5px; }
+  .v3-track { height: 9px; }
+  .v3-val { font-size: 12px; }
+  .v3-card .v3-drawer.dv-src { margin-top: 6px; }
+  .v3-card .v3-drawer.dv-src summary { min-height: 28px; padding: 3px 9px; font-size: 11.5px; }
+  .v3-card .v3-drawer.dv-src-market summary { font-size: 11.5px; line-height: 1.35; }
+  .v3-src-line.dv-credit { margin-top: 6px; font-size: 11.5px; line-height: 1.35; }
+
+  .ch-cover { padding: 14px 22px 16px; }
+  .ch-cover .ch-logo.ci { width: min(120px, 26%); margin: 2px auto 0; }
+  .ch-cover .ch-catch { font-size: 24px; margin: 4px 0 6px; }
+  .ch-cover .ch-sub { margin-bottom: 10px; font-size: 14px; }
+  .dv-cover-note { margin-top: 10px; }
+}
+
+/* shown until the first screen is ready, and if a day's questions fail to load */
+.dv-loading { max-width: 620px; margin: 0 auto; text-align: center; display: grid; justify-items: center; gap: 10px; }
+.dv-loading .ch-logo { width: min(150px, 40%); margin: 6px auto 0; }
+.dv-loading p { margin: 0; font: 700 12px/1.5 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.dv-loading .v3-cta { max-width: 260px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dv-vote-fill, .v3-funfact { transition: none; }
+}

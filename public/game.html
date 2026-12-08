@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Called It</title>
+    <link rel="preload" href="fonts/Rubik-0.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="game.css">
+    <link rel="stylesheet" href="devvit.css">
+    <link rel="modulepreload" href="game.js">
+  </head>
+  <body>
+    <div class="v3-root" id="v3-root" data-game="called">
+      <div class="v3-shell">
+        <div class="v3-frame">
+          <header class="v3-topbar dv-topbar">
+            <button type="button" class="dv-home" id="home-btn" aria-label="Called It home">
+              <span class="dv-home-name">Called It</span><span class="dv-home-day" id="dv-day"></span>
+            </button>
+            <div class="v3-nav-right">
+              <span class="dv-streak" id="dv-streak" hidden></span>
+              <button type="button" class="v3-icon-btn" id="rules-btn" aria-label="How to play">? <span class="v3-rules-lbl">Rules</span></button>
+            </div>
+          </header>
+          <main id="v3-stage" aria-live="polite">
+            <section class="v3-panel dv-loading">
+              <img class="ch-logo" src="img/called-it.webp" alt="Called It" width="420" height="452">
+              <p>Loading today's questions…</p>
+            </section>
+          </main>
+        </div>
+      </div>
+
+      <dialog class="v3-rules-dlg" id="rules-dlg">
+        <div id="rules-body"></div>
+        <button type="button" class="v3-cta" id="rules-close">Got it</button>
+      </dialog>
+    </div>
+    <script src="game.js" type="module"></script>
+  </body>
+</html>
